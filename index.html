@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <div id="news"></div>
+    <script>
+
+    async function getNews() {
+
+        const api = "live_iouRYWYHMwIkwbK6h2LkPwVqiQPMSh6ep2iltq1y1qKqTgCZcVIbAi5nrrfQwdVh";
+        try {
+            const res = await fetch(`https://api.thecatapi.com/v1/images/search?api_key=${api}`);
+            const data = await res.json();
+
+            console.log(data);
+
+            // data is an ARRAY of results, so grab the first item
+            document.body.innerHTML = `<img src="${data[0].url}" width="300">`;
+
+        } catch (error) {
+            console.log(error);
+        } finally {
+            console.log("Data load complete");
+        }
+    }
+    getNews();
+    </script>
+</body>
+</html>
